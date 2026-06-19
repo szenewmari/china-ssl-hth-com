@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华体会 – 持续关注，发现更多</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', sans-serif;
+      background-color: #f7f8fa;
+      color: #1e202a;
+      line-height: 1.7;
+    }
+
+    /* ---------- HERO 深色头图 ---------- */
+    .hero {
+      background: linear-gradient(145deg, #0c0f1a 0%, #1a1f2e 100%);
+      min-height: 64vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 2rem 3.5rem;
+      text-align: center;
+      color: #eaeef5;
+      border-bottom: 4px solid #3c6e8f;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(2px);
+      padding: 0.3rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      color: #b2c9db;
+      margin-bottom: 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 520;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero h1 span {
+      color: #8db6d9;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0.6rem auto 2rem;
+      font-size: 1.2rem;
+      color: #ccdbe9;
+      font-weight: 350;
+    }
+
+    .hero-meta {
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 1.8rem;
+      margin-top: 0.8rem;
+      color: #a5baca;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.8rem 2rem;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .hero-meta i {
+      font-style: normal;
+      opacity: 0.6;
+    }
+
+    /* ---------- 浅色正文区 ---------- */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 3.2rem 0;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 470;
+      letter-spacing: -0.01em;
+      margin-bottom: 2rem;
+      color: #1b1e28;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: #3c6e8f;
+      margin-top: 0.5rem;
+      border-radius: 4px;
+    }
+
+    /* ---------- 优势区（卡片） ---------- */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.02), 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s ease;
+      border: 1px solid #eef0f3;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
+      border-color: #d3dee8;
+    }
+
+    .card-number {
+      font-size: 1.8rem;
+      font-weight: 450;
+      color: #3c6e8f;
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+
+    .card h3 {
+      font-weight: 480;
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+      color: #171a23;
+    }
+
+    .card p {
+      color: #434a58;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- 说明区 ---------- */
+    .intro-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      background: white;
+      padding: 2.2rem 2rem;
+      border-radius: 28px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e8ebf0;
+    }
+
+    .intro-text {
+      flex: 2;
+      min-width: 260px;
+    }
+
+    .intro-text p {
+      margin-bottom: 1.2rem;
+    }
+
+    .intro-text a {
+      color: #2d6491;
+      text-decoration: none;
+      font-weight: 450;
+      border-bottom: 1px dotted #8eb5d3;
+      transition: border 0.2s;
+    }
+
+    .intro-text a:hover {
+      border-bottom: 2px solid #1e4a6b;
+      color: #1a4b6e;
+    }
+
+    .intro-side {
+      flex: 1;
+      min-width: 180px;
+      background: #f3f6fa;
+      border-radius: 20px;
+      padding: 1.4rem 1.5rem;
+      color: #222837;
+    }
+
+    .intro-side h4 {
+      font-weight: 480;
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+    }
+
+    .intro-side ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .intro-side li {
+      padding: 0.3rem 0;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .intro-side li::before {
+      content: '·';
+      color: #3c6e8f;
+      font-weight: bold;
+    }
+
+    /* ---------- FAQ 摘要 ---------- */
+    .faq-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .faq-item {
+      background: white;
+      border: 1px solid #e6e9ef;
+      border-radius: 18px;
+      padding: 1.2rem 1.6rem;
+      transition: background 0.15s;
+    }
+
+    .faq-item:hover {
+      background: #f9fbfd;
+    }
+
+    .faq-q {
+      font-weight: 470;
+      color: #1c1f2c;
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+    }
+
+    .faq-a {
+      color: #4a5263;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .faq-a a {
+      color: #2d6491;
+      border-bottom: 1px dotted #b2cbd9;
+      text-decoration: none;
+    }
+
+    .faq-a a:hover {
+      border-bottom: 2px solid #1a4b6e;
+    }
+
+    /* ---------- 底部链接 ---------- */
+    .bottom-links {
+      border-top: 1px solid #dee2ea;
+      padding: 2.5rem 0 3rem;
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .bottom-links .note {
+      color: #4f586b;
+      font-size: 0.95rem;
+      max-width: 460px;
+    }
+
+    .bottom-links .link-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.8rem;
+    }
+
+    .bottom-links a {
+      color: #2d5a7a;
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-bottom: 1px solid transparent;
+      transition: border 0.15s, color 0.15s;
+    }
+
+    .bottom-links a:hover {
+      border-bottom: 1px solid #3c6e8f;
+      color: #173e58;
+    }
+
+    .footer-copy {
+      text-align: center;
+      padding: 1.2rem 0 2rem;
+      font-size: 0.85rem;
+      color: #737b8c;
+    }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 700px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1.05rem;
+      }
+      .container {
+        padding: 0 1.2rem;
+      }
+      section {
+        padding: 2.2rem 0;
+      }
+      .intro-wrap {
+        padding: 1.6rem 1.2rem;
+      }
+      .bottom-links {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 2.8rem 1.2rem 2.5rem;
+        min-height: 50vh;
+      }
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      .card {
+        padding: 1.3rem;
+      }
+      .faq-item {
+        padding: 1rem 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO 深色头图 -->
+  <section class="hero">
+    <span class="hero-tag">✦ 再次遇见 · 值得收藏</span>
+    <h1>每次回来，都更熟悉<br><span>华体会</span></h1>
+    <p>从一次偶然的访问到主动回访，许多内容会因持续关注而变得更有温度。保持页签，留一份从容。</p>
+    <div class="hero-meta">
+      <span><i>📌</i> 收藏在侧</span>
+      <span><i>🔄</i> 常看常新</span>
+      <span><i>📁</i> 轻量沉淀</span>
+    </div>
+  </section>
+
+  <!-- 优势区 -->
+  <section class="container">
+    <h2 class="section-title">持续关注的理由</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-number">01</div>
+        <h3>一致的入口</h3>
+        <p>将熟悉的地址保留在书签里，每次回来界面与内容都保持稳定，没有多余的跳转干扰。</p>
+      </div>
+      <div class="card">
+        <div class="card-number">02</div>
+        <h3>自然累积</h3>
+        <p>不需要刻意记忆，反复访问会慢慢建立起对信息结构和调性的熟悉感，浏览更高效。</p>
+      </div>
+      <div class="card">
+        <div class="card-number">03</div>
+        <h3>节奏温和</h3>
+        <p>页面不会频繁大变样，也不过度催促行动；适合那些想安静阅读、随时回来的人。</p>
+      </div>
+      <div class="card">
+        <div class="card-number">04</div>
+        <h3>低负担</h3>
+        <p>没有复杂表单或强迫注册，每一次访问都可以像翻开一本常置案头的册子。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 说明区：再次访问 & 收藏角度 -->
+  <section class="container">
+    <div class="intro-wrap">
+      <div class="intro-text">
+        <p>第一次打开一个页面往往只是匆匆一瞥。但当你选择再次回来，甚至把链接收藏到浏览器书签栏时，便意味着你发现了某种持续的契合。这也是很多人与 <a href="https://china-ssl-hth.com">华体会</a> 产生联结的方式——不是一次性浏览，而是将它放在一个顺手的位置，偶尔回来看一眼。</p>
+        <p>收藏夹里的内容会随着时间慢慢沉淀。有些站点打开后已经变了模样，而有些则保持着稳定的风格与结构，让你不用重新适应。华体会的页面设计偏向温和、克制，不刻意强调即时转化，反而更适合长期关注。</p>
+        <p>如果你有过“之前看过但忘了收藏”的经历，或许这次可以顺手保留这个标签。下次再想起时，它就在那里，不用重新搜索。</p>
+      </div>
+      <div class="intro-side">
+        <h4>适合收藏的场景</h4>
+        <ul>
+          <li>日常浏览时作为固定参考</li>
+          <li>偶尔了解动态，无需每日刷新</li>
+          <li>非即时、非紧迫的信息获取</li>
+          <li>偏好安静、简洁的页面氛围</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ 摘要 -->
+  <section class="container">
+    <h2 class="section-title">常见想法 · 简短回应</h2>
+    <div class="faq-summary">
+      <div class="faq-item">
+        <div class="faq-q">▸ 我上次来过，但忘记具体内容了，怎么办？</div>
+        <div class="faq-a">直接回到熟悉的链接即可，页面结构保持连贯，之前注意到的板块依然在相同位置。也可将 <a href="https://china-ssl-hth.com">华体会</a> 加入书签，下次更快找回。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">▸ 收藏之后，内容会经常变动吗？</div>
+        <div class="faq-a">核心部分保持稳定，但会适当更新和补充。这种变化是渐进的，不会让你每次打开都感觉陌生。适合长期保留在收藏夹里。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">▸ 我不太喜欢被推送或提醒，这里会有吗？</div>
+        <div class="faq-a">页面本身不嵌入主动推送，也不会收集信息发通知。你来或不来，它都在那里，从不催促。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部链接 -->
+  <div class="container">
+    <div class="bottom-links">
+      <div class="note">
+        <span>📎 如果觉得值得保留，可以随时回来。一个稳定的入口，胜过反复搜索。</span>
+      </div>
+      <div class="link-group">
+        <a href="https://china-ssl-hth.com">华体会</a>
+        <a href="#">浏览记录</a>
+        <a href="#">书签提示</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-copy">
+    保持温和 · 持续关注
+  </div>
+
+</body>
+</html>
